@@ -11,8 +11,8 @@ Each project has its own folder and README with the problem statement, current f
 | Project | Release date | Project brief |
 | --- | --- | --- |
 | Project1 | 25 Dec 2026 | EduInsight |
-| Project2 | 26 Dec 2026 | To be announced |
-| Project3 | 27 Dec 2026 | To be announced |
+| Project2 | 26 Dec 2026 | SalesScope |
+| Project3 | 27 Dec 2026 | AquaSense  |
 | Project4 | 28 Dec 2026 | To be announced |
 | Project5 | 29 Dec 2026 | To be announced |
 | Project6 | 30 Dec 2026 | To be announced |

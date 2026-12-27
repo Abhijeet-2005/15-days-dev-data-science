@@ -84,6 +84,7 @@ python -m pytest AquaSense/tests/ -v
 ```
 
 **Important:** AquaSense uses synthetic teaching data. Statistical patterns and correlations are exploratory findings, not evidence of drinking-water safety or causal relationships.
+The [Python loader](src/load_data.py) locates input files relative to its own folder. It checks for missing files, empty tables and basic parsing errors. Call load_dataset() to obtain a Pandas DataFrame. The [notebook](notebooks/AquaSense.ipynb) previews the first ten rows and lists raw categories for water_source. Later sections provide space for investigation. Running the starter leaves all input files intact.
 
 ### Technology stack
 
@@ -148,6 +149,7 @@ AquaSense/
 │   │   └── water_quality.csv
 │   ├── processed/
 │   │   └── water_quality_processed.csv
+│   │   └── .gitkeep
 │   └── DATASET.md
 ├── notebooks/
 │   └── AquaSense.ipynb
@@ -175,6 +177,9 @@ AquaSense/
 │   ├── test_correlation_analysis.py
 │   ├── test_export_data.py
 │   └── test_visualizations.py
+│       └── .gitkeep
+├── src/
+│   └── load_data.py
 ├── requirements.txt
 ├── README.md
 └── CONTRIBUTING.md
@@ -259,6 +264,13 @@ python -m pytest AquaSense/tests/ -v
 ```
 
 Generated reports and figures are saved in their respective project directories. The raw dataset is preserved.
+```sh
+python src/load_data.py
+jupyter notebook
+```
+
+Open [the notebook](notebooks/AquaSense.ipynb), select the environment’s Python kernel and run the cells in order. The data files work offline after installation. If imports fail, check which Python the kernel uses.
+
 ### Notebook walkthrough
 
 1. Read the problem, objectives and dataset introduction. Identify the meaning of `sample_id` before interpreting row counts.
@@ -370,6 +382,15 @@ Tests use small sample DataFrames and temporary directories where appropriate. T
 The original raw dataset should remain unchanged throughout analysis and testing.
 
 **Limitations:** The dataset is synthetic. Outlier flags are statistical indicators, not proof of measurement errors. Correlations do not establish causation, and these analyses cannot determine whether water is safe to drink.
+- **Beginner** — missing value treatment, duplicate sample identification, ph distribution analysis, turbidity distribution.
+- **Intermediate** — standardization of location names, water hardness analysis, conductivity comparison, temperature variation analysis.
+- **Advanced** — data quality scoring, interactive dashboard.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for all 25 opportunities and the pull request workflow. Multiple analyses, scripts, charts and original proposals are welcome.
+
+### Testing and validation
+
+Restart the kernel and run all cells. Check the raw dimensions against the dataset section. Confirm each station maps to a consistent district and source. Test pH boundaries and verify concentration units before combining fields. Run the loader again and check that no raw files changed.
 
 ### Dataset documentation and references
 
