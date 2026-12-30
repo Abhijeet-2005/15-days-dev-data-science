@@ -14,14 +14,28 @@ def number(series: pd.Series) -> pd.Series:
     )
 
 
-def clean(frame: pd.DataFrame) -> pd.DataFrame:
-    """Normalize timestamps and coordinates without modifying the source frame.
+def validate_coordinates(
+    d: pd.DataFrame,
+    prefix: str,
+) -> pd.DataFrame:
+    """Normalize and validate latitude and longitude for a coordinate pair."""
+    lat_col = f"{prefix}_lat"
+    lng_col = f"{prefix}_lng"
 
-    Invalid timestamps produce missing durations.
-    Negative durations are marked separately.
-    Zero-minute trips remain valid.
-    Out-of-range coordinates are converted to missing values.
-    """
+    if lat_col not in d.columns or lng_col not in d.columns:
+        return d
+
+    d[lat_col] = number(d[lat_col])
+    d[lng_col] = number(d[lng_col])
+
+    d.loc[~d[lat_col].between(-90, 90), lat_col] = np.nan
+    d.loc[~d[lng_col].between(-180, 180), lng_col] = np.nan
+
+    return d
+
+
+def clean(frame: pd.DataFrame) -> pd.DataFrame:
+    """Normalize timestamps and available coordinate pairs without changing source."""
     d = frame.copy().replace(["", "?", "None", "null"], pd.NA)
 
     d["date"] = pd.to_datetime(
@@ -40,11 +54,8 @@ def clean(frame: pd.DataFrame) -> pd.DataFrame:
     )
     d["minutes"] = minutes.where(minutes >= 0)
 
-    d["start_lat"] = number(d["start_lat"])
-    d["start_lng"] = number(d["start_lng"])
-
-    d.loc[~d["start_lat"].between(-90, 90), "start_lat"] = np.nan
-    d.loc[~d["start_lng"].between(-180, 180), "start_lng"] = np.nan
+    for prefix in ("start", "end"):
+        d = validate_coordinates(d, prefix)
 
     return d
 

@@ -62,3 +62,24 @@ def test_invalid_coordinate_strings_become_missing():
 
     assert pd.isna(result.loc[0, "start_lat"])
     assert pd.isna(result.loc[0, "start_lng"])
+
+def test_ending_coordinates_are_validated():
+    data = sample_data()
+    data["end_lat"] = ["91"]
+    data["end_lng"] = ["181"]
+
+    result = clean(data)
+
+    assert pd.isna(result.loc[0, "end_lat"])
+    assert pd.isna(result.loc[0, "end_lng"])
+
+
+def test_valid_ending_coordinates_are_preserved():
+    data = sample_data()
+    data["end_lat"] = ["19.08"]
+    data["end_lng"] = ["72.88"]
+
+    result = clean(data)
+
+    assert result.loc[0, "end_lat"] == 19.08
+    assert result.loc[0, "end_lng"] == 72.88
