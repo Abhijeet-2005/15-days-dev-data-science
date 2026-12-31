@@ -112,7 +112,7 @@ One household in France cannot represent a population. Gaps reduce measured ener
 
 ## Methods
 
-Combine day-first date and clock, coerce invalid measurements to missing and sort by timestamp. For repeated timestamps the first row supplies the interval. Totals require a valid observation. Coverage in each bin uses 60 or 1,440 possible minutes. The overview uses the span between selected timestamps.
+Combine day-first date and clock, coerce invalid measurements to missing and sort by timestamp. For repeated timestamps the first row supplies the interval. Totals require a valid observation. Coverage in each bin uses 60 or 1,440 possible minutes. The overview uses the span between selected timestamps. The Load Duration page ranks valid, unique active-power readings from highest to lowest. Its duration percentage is the share of valid observations at or above each ranked reading; missing minutes are not imputed.
 
 **Calculation.** For each valid minute, E = P × (1/60 h). Two readings of 3 kW contribute 0.1 kWh. Coverage = valid unique minutes / clock minutes in the window. Sub-meters already record Wh per minute.
 
@@ -182,10 +182,12 @@ Paths are relative to `PowerPulse/`.
 | `src/charts.py` | Chart construction and labels |
 | `src/data_loader.py` | Raw validation and loading |
 | `src/energy_analysis.py` | Interval conversion |
+| `src/load_duration_analysis.py` | Load duration curve and demand statistics |
 | `src/preprocessing.py` | Typed copy and calendar selection |
 | `src/sub_metering.py` | Channel selection and Wh conversion |
 | `src/time_series.py` | Unique timestamps and coverage |
 | `tests/test_energy_calculations.py` | Offline regression tests |
+| `tests/test_load_duration_analysis.py` | Load duration calculations and edge cases |
 | `tests/test_preprocessing.py` | Offline regression tests |
 
 ## Notebook

@@ -12,6 +12,7 @@ from src import (
     time_series as b,
     sub_metering as c,
     reactive_power as rp,
+    load_duration_analysis as ld,
 )
 
 NAME = "PowerPulse"
@@ -22,6 +23,7 @@ pages = [
     "Sub-Metering",
     "Dataset Explorer",
     "Reactive Power",
+    "Load Duration",
     "About",
 ]
 assets = ROOT / "assets"
@@ -236,3 +238,56 @@ elif page == pages[4]:
         st.info("No unusually high reactive energy periods detected.")
     else:
         st.dataframe(flagged)
+
+elif page == pages[5]:
+    st.caption(
+        "Load duration curve · Active power readings ranked from highest to lowest. Duration is the share of valid observed minutes at or above each demand level."
+    )
+    power = b.unique_minutes(d).Global_active_power
+    curve = ld.load_duration_curve(power)
+    summary = ld.demand_summary(power)
+
+    metric_cols = st.columns(4)
+    metric_labels = [
+        "Peak demand (kW)",
+        "Average demand (kW)",
+        "Minimum demand (kW)",
+        "Valid readings",
+    ]
+    for col, label in zip(metric_cols, metric_labels):
+        value = summary[label]
+        col.metric(label, "—" if pd.isna(value) else f"{value:,.2f}")
+
+    if curve.empty:
+        st.info("No valid active-power observations for this selection.")
+    else:
+        fig = px.line(
+            curve,
+            x="Duration (%)",
+            y="Active power (kW)",
+            title="Load Duration Curve",
+            labels={
+                "Duration (%)": "Share of observed minutes (%)",
+                "Active power (kW)": "Active power (kW)",
+            },
+        )
+        fig.update_yaxes(rangemode="tozero")
+        charts.show(fig)
+
+        thresholds = pd.DataFrame(
+            [
+                {
+                    "Demand threshold (kW)": threshold,
+                    "Observed duration (%)": summary[
+                        f"Duration ≥ {threshold:g} kW (%)"
+                    ],
+                }
+                for threshold in ld.DEFAULT_THRESHOLDS
+            ]
+        )
+        st.subheader("Time spent at or above demand thresholds")
+        st.dataframe(thresholds, hide_index=True, width="stretch")
+
+    st.caption(
+        "Percentages use valid, unique minute readings as the denominator. Missing minutes are not imputed."
+    )
