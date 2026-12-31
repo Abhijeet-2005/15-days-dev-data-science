@@ -256,7 +256,12 @@ elif page == pages[5]:
     ]
     for col, label in zip(metric_cols, metric_labels):
         value = summary[label]
-        col.metric(label, "—" if pd.isna(value) else f"{value:,.2f}")
+        col.metric(
+            label,
+            "—"
+            if pd.isna(value)
+            else f"{value:,}" if isinstance(value, int) else f"{value:,.2f}",
+        )
 
     if curve.empty:
         st.info("No valid active-power observations for this selection.")
