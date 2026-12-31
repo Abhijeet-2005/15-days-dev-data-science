@@ -12,7 +12,7 @@ def unique_minutes(d):
 
 def totals(d, freq):
     if freq not in SUPPORTED_FREQUENCIES:
-        supported = ", ".join(repr(value) for value in SUPPORTED_FREQUENCIES)
+        supported = ", ".join(repr(value) for value in sorted(SUPPORTED_FREQUENCIES))
         raise ValueError(f"Unsupported frequency {freq!r}. Supported frequencies: {supported}")
 
     from .energy_analysis import energy
