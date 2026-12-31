@@ -19,6 +19,7 @@ The objective is to trace each chart back to recorded observations. Use the dash
 - **Overview** — Check measured kWh, mean and peak kW, voltage and minute coverage.
 - **Consumption Trends** — Switch between daily and hourly totals. Read time on x and kWh on y, then inspect coverage in the table.
 - **Sub-Metering** — Compare channel totals and daily lines in kWh. The descriptive table retains original minute Wh.
+- **Load Duration Curve** — Rank valid minute-average active power from highest to lowest; inspect peak, average, minimum and demand-threshold duration.
 - **Dataset Explorer** — Search source strings and parsed timestamps. Compare missing markers with numeric counts.
 - **About** — Review provenance, selection, credits and the complete field dictionary.
 
