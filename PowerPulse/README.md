@@ -188,6 +188,7 @@ Paths are relative to `PowerPulse/`.
 | `src/preprocessing.py` | Typed copy and calendar selection |
 | `src/sub_metering.py` | Channel selection and Wh conversion |
 | `src/time_series.py` | Unique timestamps and coverage |
+| `src/load_duration_analysis.py` | Ranked demand curve and duration statistics |
 | `tests/test_energy_calculations.py` | Offline regression tests |
 | `tests/test_preprocessing.py` | Offline regression tests |
 
