@@ -1,0 +1,9 @@
+{
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2023-01-01&endtime=2023-12-31T23:59:59.999&minmagnitude=4.5&eventtype=earthquake",
+  "selection": "Global USGS FDSN CSV, earthquakes only, UTC calendar year 2023, magnitude \u2265 4.5. All matching events returned by the query.",
+  "retrieved_utc": "2026-12-29",
+  "rows": 7643,
+  "columns": 22,
+  "bytes": 1439483,
+  "sha256": "52968785b05d5d4e4c53c155facd82bda0dac181f134c2ac67caffc61e1a2ad7"
+}
